@@ -2,120 +2,103 @@
 "use client";
 
 import { useState } from "react";
+import { useParams } from "next/navigation";
+import { supabase } from "../../../lib/supabase";
 
-export default function ApplicationPage({
-  params,
-}: {
-  params: { role: string };
-}) {
-  const names: Record<string, string> = {
-    "junior-moderator": "Младший модератор",
-    "senior-moderator": "Старший модератор",
-    "junior-admin": "Младший администратор",
-    "senior-admin": "Старший администратор",
-  };
+export default function ApplicationPage() {
+  const params = useParams();
+  const role = String(params.role || "");
 
+  const [telegramId, setTelegramId] = useState("");
+  const [username, setUsername] = useState("");
+  const [answers, setAnswers] = useState("");
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const title = names[params.role];
+  async function submitApplication(e: React.FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    setMessage("");
 
-  if (!title) {
-    return <main className="container section">Должность не найдена.</main>;
+    const { error } = await supabase.from("applications").insert({
+      telegram_id: telegramId.trim(),
+      telegram_username: username.trim().replace(/^@/, ""),
+      position: role,
+      answers: { text: answers },
+    });
+
+    setLoading(false);
+
+    if (error) {
+      setMessage("Ошибка отправки: " + error.message);
+      return;
+    }
+
+    setMessage("Заявка отправлена!");
+    setTelegramId("");
+    setUsername("");
+    setAnswers("");
   }
 
   return (
-    <main className="container section">
-      <a href="/apply" className="gold">← Назад к должностям</a>
+    <main style={{
+      minHeight: "100vh",
+      background: "#080808",
+      color: "#f5f0e5",
+      padding: 25,
+      fontFamily: "Arial"
+    }}>
+      <div style={{ maxWidth: 600, margin: "auto" }}>
+        <h1 style={{ color: "#e5c46b" }}>Анкета кандидата</h1>
+        <p>Подача заявки в команду Dima Community</p>
 
-      <div className="eyebrow" style={{ marginTop: 35 }}>
-        Dima Community
+        <form onSubmit={submitApplication}>
+          <label>Telegram ID</label>
+          <input required value={telegramId}
+            onChange={e => setTelegramId(e.target.value)}
+            style={fieldStyle} />
+
+          <label>Telegram username</label>
+          <input required placeholder="@username" value={username}
+            onChange={e => setUsername(e.target.value)}
+            style={fieldStyle} />
+
+          <label>Почему мы должны выбрать тебя?</label>
+          <textarea required value={answers}
+            onChange={e => setAnswers(e.target.value)}
+            style={{ ...fieldStyle, minHeight: 140 }} />
+
+          <button disabled={loading} style={buttonStyle}>
+            {loading ? "Отправка..." : "Отправить заявку"}
+          </button>
+        </form>
+
+        {message && <p>{message}</p>}
       </div>
-
-      <h1 className="section-title">
-        Анкета: <span className="gold">{title}</span>
-      </h1>
-
-      <p className="section-description">
-        Заполни все необходимые поля.
-      </p>
-
-      <form
-        className="card"
-        style={{ display: "grid", gap: 16 }}
-        onSubmit={(e) => {
-          e.preventDefault();
-          setMessage("Форма создана. Подключение отправки в общую базу будет следующим этапом.");
-        }}
-      >
-        {[
-          ["Имя или ник", "text"],
-          ["Telegram", "text"],
-          ["Возраст", "number"],
-          ["Опыт работы", "text"],
-          ["Активность в день (часы)", "number"],
-        ].map(([label, type]) => (
-          <label key={label} style={{ display: "grid", gap: 8 }}>
-            <span className="gold">{label}</span>
-            <input
-              required
-              type={type}
-              placeholder={label}
-              style={{
-                padding: 14,
-                borderRadius: 9,
-                background: "#090909",
-                border: "1px solid #66502b",
-                color: "white",
-              }}
-            />
-          </label>
-        ))}
-
-        <label style={{ display: "grid", gap: 8 }}>
-          <span className="gold">Почему хочешь получить должность?</span>
-          <select required style={{ padding: 14, background: "#141414", color: "white" }}>
-            <option value="">Выбери причину</option>
-            <option>Хочу помогать сообществу</option>
-            <option>Хочу поддерживать порядок</option>
-            <option>Хочу помогать администрации</option>
-            <option>Хочу развивать сообщество</option>
-          </select>
-        </label>
-
-        {[
-          "Почему мы должны выбрать именно тебя?",
-          "Какие у тебя есть идеи для сообщества?",
-          "Как поступишь при конфликте участников?",
-          "Дополнительная информация",
-        ].map((label) => (
-          <label key={label} style={{ display: "grid", gap: 8 }}>
-            <span className="gold">{label}</span>
-            <textarea
-              required
-              rows={4}
-              placeholder="Напиши свой ответ..."
-              style={{
-                padding: 14,
-                borderRadius: 9,
-                background: "#090909",
-                border: "1px solid #66502b",
-                color: "white",
-              }}
-            />
-          </label>
-        ))}
-
-        <button className="btn" type="submit">
-          Проверить заполнение
-        </button>
-
-        {message && <p className="gold">{message}</p>}
-      </form>
-
-      <p style={{ color: "#999", marginTop: 18 }}>
-        Пока это демонстрационная форма. Сохранение заявок
-        в общую базу подключим отдельно.
-      </p>
     </main>
   );
 }
+
+const fieldStyle = {
+  display: "block",
+  width: "100%",
+  boxSizing: "border-box" as const,
+  padding: 13,
+  margin: "8px 0 20px",
+  borderRadius: 8,
+  border: "1px solid #806323",
+  background: "#151515",
+  color: "white",
+  fontSize: 16
+};
+
+const buttonStyle = {
+  padding: 14,
+  width: "100%",
+  border: 0,
+  borderRadius: 8,
+  background: "#c5a451",
+  color: "#080808",
+  fontWeight: "bold" as const,
+  fontSize: 16
+};
