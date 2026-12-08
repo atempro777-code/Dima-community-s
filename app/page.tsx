@@ -1,156 +1,98 @@
 
+import Link from "next/link";
+
 const sections = [
-  {
-    title: "Правила сообщества",
-    description: "Основные правила, обязанности участников и порядок общения.",
-    href: "/rules",
-    number: "01",
-  },
-  {
-    title: "Анкеты персонала",
-    description: "Подавай заявку на должность модератора или администратора.",
-    href: "/apply",
-    number: "02",
-  },
-  {
-    title: "Вице сообщества",
-    description: "Стань частью руководства и помогай развивать наше сообщество.",
-    href: "/vice",
-    number: "03",
-  },
-  {
-    title: "Жалобы",
-    description: "Сообщи о нарушении и передай обращение администрации.",
-    href: "/complaints",
-    number: "04",
-  },
-  {
-    title: "Апелляции",
-    description: "Обжалуй наказание или решение администрации.",
-    href: "/appeals",
-    number: "05",
-  },
-  {
-    title: "Идеи и предложения",
-    description: "Предлагай улучшения и делись своими идеями.",
-    href: "/ideas",
-    number: "06",
-  },
-  {
-    title: "Новости",
-    description: "Следи за событиями, изменениями и объявлениями.",
-    href: "/news",
-    number: "07",
-  },
-  {
-    title: "Личный кабинет",
-    description: "Управляй своим профилем и следи за своими заявками.",
-    href: "/account",
-    number: "08",
-  },
+  { title: "Правила сообщества", desc: "Правила и требования Dima Community", href: "/rules", icon: "📜" },
+  { title: "Заявки на должности", desc: "Модераторы и администраторы", href: "/apply", icon: "📝" },
+  { title: "Вице-модератор", desc: "Отдельная анкета кандидата", href: "/vice", icon: "👑" },
+  { title: "Жалобы", desc: "Сообщить о нарушении", href: "/complaints", icon: "⚠️" },
+  { title: "Апелляции", desc: "Обжаловать наказание", href: "/appeals", icon: "⚖️" },
+  { title: "Идеи и предложения", desc: "Помочь развитию сообщества", href: "/ideas", icon: "💡" },
+  { title: "Новости", desc: "Последние объявления проекта", href: "/news", icon: "📰" },
+  { title: "Личный кабинет", desc: "Твой профиль и информация", href: "/account", icon: "👤" },
+  { title: "Войти", desc: "Вход по Telegram ID и username", href: "/login", icon: "🔐" },
+  { title: "FAQ", desc: "Ответы на частые вопросы", href: "/faq", icon: "❔" },
 ];
 
 export default function Home() {
   return (
-    <>
-      <header className="header">
-        <div className="container nav">
-          <a className="logo" href="/">◆ DIMA COMMUNITY</a>
-          <nav className="nav-links">
-            <a href="#about">О нас</a>
-            <a href="#sections">Разделы</a>
-            <a href="/rules">Правила</a>
-            <a href="/news">Новости</a>
-            <a href="/login">Войти</a>
-          </nav>
-        </div>
-      </header>
-
-      <main>
-        <section className="hero">
-          <div className="container">
-            <div className="eyebrow">Официальный портал сообщества</div>
-            <h1>
-              DIMA <span className="gold">COMMUNITY</span>
-            </h1>
-            <p>
-              Единое пространство участников, администрации
-              и руководства. Общайся, развивайся и становись
-              частью нашей команды.
-            </p>
-            <div className="actions">
-              <a className="btn" href="/apply">
-                Подать анкету
-              </a>
-              <a className="btn btn-outline" href="/rules">
-                Читать правила
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section className="section" id="about">
-          <div className="container">
-            <div className="eyebrow">Наше сообщество</div>
-            <h2 className="section-title">
-              Добро пожаловать в <span className="gold">Dima Community</span>
-            </h2>
-            <p className="section-description">
-              Здесь собраны основные инструменты сообщества:
-              подача заявок, обращения, новости и взаимодействие
-              с администрацией.
-            </p>
-            <div className="cards">
-              <article className="card">
-                <h3>Единая система</h3>
-                <p>Все основные разделы сообщества в одном месте.</p>
-              </article>
-              <article className="card">
-                <h3>Команда</h3>
-                <p>Возможность присоединиться к персоналу сообщества.</p>
-              </article>
-              <article className="card">
-                <h3>Развитие</h3>
-                <p>Предлагай идеи и участвуй в жизни сообщества.</p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section className="section" id="sections">
-          <div className="container">
-            <div className="eyebrow">Возможности портала</div>
-            <h2 className="section-title">Разделы сайта</h2>
-            <p className="section-description">
-              Выбери нужный раздел Dima Community.
-            </p>
-            <div className="cards">
-              {sections.map((item) => (
-                <a className="card" href={item.href} key={item.number}>
-                  <div className="eyebrow">{item.number}</div>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                  <p className="gold" style={{ marginTop: 18 }}>
-                    Открыть раздел →
-                  </p>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="footer">
-        <div className="container">
-          <div className="logo">◆ DIMA COMMUNITY</div>
-          <p style={{ marginTop: 12 }}>
-            © 2026 Dima Community. Все права защищены.
+    <main style={{
+      minHeight: "100vh",
+      background: "#080808",
+      color: "#f5f0e5",
+      padding: "35px 18px",
+      fontFamily: "Arial, sans-serif"
+    }}>
+      <div style={{ maxWidth: 1050, margin: "auto" }}>
+        <header style={{
+          textAlign: "center",
+          padding: "55px 15px",
+          border: "1px solid #806323",
+          borderRadius: 22,
+          background: "linear-gradient(145deg,#19150b,#090909)"
+        }}>
+          <div style={{ fontSize: 44 }}>♛</div>
+          <p style={{ color: "#c5a451", letterSpacing: 5 }}>WELCOME TO</p>
+          <h1 style={{ fontSize: 42, color: "#e5c46b", margin: "12px 0" }}>
+            DIMA COMMUNITY
+          </h1>
+          <p style={{ color: "#aaa", lineHeight: 1.6 }}>
+            Единое пространство участников, администрации и команды сообщества.
           </p>
-          <p style={{ marginTop: 8 }}>
-            Официальный портал сообщества.
-          </p>
+          <Link href="/login" style={{
+            display: "inline-block",
+            marginTop: 18,
+            padding: "13px 28px",
+            background: "#c5a451",
+            color: "#080808",
+            borderRadius: 10,
+            textDecoration: "none",
+            fontWeight: "bold"
+          }}>
+            Войти в аккаунт
+          </Link>
+        </header>
+
+        <h2 style={{ color: "#e5c46b", marginTop: 42 }}>
+          Разделы сообщества
+        </h2>
+
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))",
+          gap: 16
+        }}>
+          {sections.map((item) => (
+            <Link key={item.href} href={item.href} style={{
+              display: "block",
+              padding: 22,
+              background: "#151515",
+              border: "1px solid #51401e",
+              borderRadius: 15,
+              color: "#f5f0e5",
+              textDecoration: "none"
+            }}>
+              <div style={{ fontSize: 30 }}>{item.icon}</div>
+              <h3 style={{ color: "#e5c46b", marginBottom: 8 }}>
+                {item.title}
+              </h3>
+              <p style={{ color: "#aaa", fontSize: 14, lineHeight: 1.5 }}>
+                {item.desc}
+              </p>
+            </Link>
+          ))}
         </div>
-      </footer>
-    </>
+
+        <footer style={{
+          textAlign: "center",
+          marginTop: 45,
+          padding: 20,
+          borderTop: "1px solid #51401e",
+          color: "#777"
+        }}>
+          © 2026 Dima Community. Все права защищены.
+        </footer>
+      </div>
+    </main>
   );
 }
